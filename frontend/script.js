@@ -9,7 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to add a message to the chat history
     function addMessageToHistory(sender, message) {
         const messageElement = document.createElement('div');
-        messageElement.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        const senderLabel = document.createElement('strong');
+        senderLabel.textContent = `${sender}: `;
+        messageElement.appendChild(senderLabel);
+        messageElement.appendChild(document.createTextNode(message));
         chatHistory.appendChild(messageElement);
         chatHistory.scrollTop = chatHistory.scrollHeight;
     }
@@ -69,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     const data = await response.json();
-                    analysisResult.innerHTML = data.analysis;
+                    analysisResult.textContent = data.analysis;
                 } else {
                     analysisResult.innerHTML = 'Failed to analyze image.';
                 }
